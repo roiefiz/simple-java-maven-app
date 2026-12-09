@@ -15,7 +15,7 @@ jobs:
     steps:
     - uses: actions/checkout@v4
     - name: Build the Docker image
-      run: docker build . --file Dockerfile --tag dvirb008/maven_hello_world:2
+      run: docker build . --file Dockerfile --tag dvirb008/maven_hello_world:${{github.run_number}}
     - shell: bash
       env:
            SUPER_SECRET: ${{ secrets.DOCKER_PASS }}
