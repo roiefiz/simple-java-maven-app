@@ -17,8 +17,8 @@ jobs:
     - name: Build the Docker image
       run: docker build . --file Dockerfile --tag dvirb008/maven_hello_world:2
     - shell: bash
-      env: 
+      env:
            SUPER_SECRET: ${{ secrets.DOCKER_PASS }}
       run: docker login -u dvirb008 -p "$SUPER_SECRET"
     - name: Push the Docker image
-      run: docker push dvirb008/maven_hello_world:2
+      run: docker push dvirb008/maven_hello_world:${{github.run_number}}
