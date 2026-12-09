@@ -17,6 +17,6 @@ jobs:
     - name: Build the Docker image
       run: docker build . --file Dockerfile --tag dvirb008/maven_hello_world:1
     - name: Docker Login
-      run: echo "$DOCKER_TOKEN" | docker login -u dvirb008 --password-stdin
+      run: docker login -u dvirb008 -p $DOCKER_TOKEN
     - name: Push the Docker image
       run: docker push dvirb008/maven_hello_world:1
