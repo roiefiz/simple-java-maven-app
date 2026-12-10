@@ -15,7 +15,8 @@ jobs:
     steps:
     - uses: actions/checkout@v4
     - name: Increment Maven version
-      run: mvn -B build-helper:parse-version versions:set -DnewVersion='${parsedVersion.majorVersion}.${parsedVersion.minorVersion}.${{ github.run_number }}' versions:commit    - name: Build the Docker image
+      run: mvn -B build-helper:parse-version versions:set -DnewVersion='${parsedVersion.majorVersion}.${parsedVersion.minorVersion}.${{ github.run_number }}' versions:commit    
+    - name: Build the Docker image
       run: docker build . --file Dockerfile --tag dvirb008/maven_hello_world:${{github.run_number}}
     - shell: bash
       env:
