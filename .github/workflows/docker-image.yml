@@ -18,7 +18,7 @@ jobs:
       run: 
           mvn build-helper:parse-version versions:set \
           -DnewVersion=\${parsedVersion.majorVersion}.\${parsedVersion.minorVersion}.${GITHUB_RUN_NUMBER} \
-          versions:co|mmit
+          versions:commit
     - name: Build the Docker image
       run: docker build . --file Dockerfile --tag dvirb008/maven_hello_world:${{github.run_number}}
     - shell: bash
